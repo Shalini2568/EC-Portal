@@ -1,0 +1,158 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="emaster.Master.cs" Inherits="ecportal.emaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - Esteemed Citizen's Portal</title>
+    
+    <!-- Using Only Custom Master Page CSS (Vanilla CSS) -->
+    <link href="<%= ResolveUrl("~/Content/emaster.css") %>?v=1.5" rel="stylesheet" />
+    <style>
+        .main-wrapper {
+            min-height: calc(100vh - 250px);
+            padding: 23px 0 !important;
+        }
+        
+        /* Layout adjustments when navbar is hidden */
+        .navbar-hidden .main-wrapper {
+            padding: 0 !important;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar-hidden body {
+            overflow-x: hidden;
+        }
+    </style>
+    
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body id="masterBody" runat="server">
+    <!-- Global Preloader -->
+    <div id="preloader">
+        <div class="loader">
+            <p class="loader-text">loading</p>
+            <div class="load"></div>
+        </div>
+    </div>
+
+    <form id="form1" runat="server">
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <asp:ScriptReference Name="jquery" />
+            </Scripts>
+        </asp:ScriptManager>
+
+        <!-- Elegant Navigation Bar (Vanilla CSS) -->
+        <asp:PlaceHolder ID="phNavbar" runat="server">
+            <nav class="navbar-custom">
+                <div class="custom-container-fluid">
+                    <div class="nav-inner">
+                        <a class="navbar-brand" href="landing.aspx">
+                            <img src="<%= ResolveUrl("~/Images/logo2.png") %>" alt="Esteemed Citizen's Logo" />
+                        </a>
+                        
+                        <div style="display: flex; align-items: center; margin-left: auto;">
+                            <ul class="nav-links">
+                                <li id="navItemHome"><a class="nav-link-custom" href="landing.aspx<%= CurrentCPID %>">Home</a></li>
+                                <%--<li><a class="nav-link-custom" href="KYCForm.aspx<%= CurrentCPID %>">KYC Form</a></li>--%>
+                                <%--<li><a class="nav-link-custom" href="Payment.aspx<%= CurrentCPID %>">Pay Outstanding</a></li>--%>
+                                
+                                <!-- Profile Dropdown -->
+                                <li class="nav-profile-dropdown">
+                                    <div class="profile-trigger" onclick="toggleProfileDropdown(event)">
+                                        <div class="profile-icon">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                                <circle cx="12" cy="7" r="4"></circle>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div id="profileDropdown" class="dropdown-content-profile">
+                                        <a href="CreateProfile.aspx">Create Profile</a>
+                                        <a href="Change.aspx">Update Password</a>
+                                        <div class="dropdown-divider"></div>
+                                        <a href="#" class="logout-link">Logout</a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </asp:PlaceHolder>
+
+        <!-- Main Content Wrapper -->
+        <main class="main-wrapper">
+            <div class="custom-container">
+                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                    <!-- Content injected here -->
+                </asp:ContentPlaceHolder>
+            </div>
+        </main>
+
+        <!-- Professional Footer (Vanilla CSS) -->
+        <asp:PlaceHolder ID="phFooter" runat="server">
+            <footer class="footer-custom">
+                <div class="custom-container">
+                    <div class="footer-inner">
+                        <div>
+                            <h3>Aamby Valley City</h3>
+                            <p>Providing seamless digital services for every citizen.</p>
+                        </div>
+                        <div>
+                            <p>&copy; <%: DateTime.Now.Year %> - Aamby Valley City</p>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </asp:PlaceHolder>
+    </form>
+
+    <script type="text/javascript">
+        function hidePreloader() {
+            var preloader = document.getElementById('preloader');
+            if (preloader && !preloader.classList.contains('fade-out')) {
+                preloader.classList.add('fade-out');
+                setTimeout(function () {
+                    preloader.style.display = 'none';
+                }, 500);
+            }
+        }
+
+        window.addEventListener('load', hidePreloader);
+
+        // Safety timeout: Hide if it takes more than 5 seconds
+        setTimeout(hidePreloader, 5000);
+
+        function toggleProfileDropdown(event) {
+            event.stopPropagation();
+            var dropdown = document.getElementById("profileDropdown");
+            dropdown.classList.toggle("show");
+        }
+
+        // Close dropdown when clicking outside
+        window.onclick = function(event) {
+            if (!event.target.closest('.nav-profile-dropdown')) {
+                var dropdowns = document.getElementsByClassName("dropdown-content-profile");
+                for (var i = 0; i < dropdowns.length; i++) {
+                    var openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains('show')) {
+                        openDropdown.classList.remove('show');
+                    }
+                }
+            }
+        }
+
+        function changeUsername(type) {
+            alert("Username update modal/logic for User " + type + " would go here.");
+            // Here you can implement the actual logic to show a modal or redirect
+            document.getElementById("profileDropdown").classList.remove("show");
+        }
+    </script>
+</body>
+</html>

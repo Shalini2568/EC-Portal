@@ -1,0 +1,413 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="PMSMaster.Master.cs" Inherits="ecportal.PMSMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - Home</title>
+
+<!-- Bootstrap 5 CSS -->
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer" />
+
+<!-- Font Awesome 6 -->
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer" />
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer" />
+
+<!-- Animate.css -->
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      referrerpolicy="no-referrer" />
+    
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+
+    <style>
+        /* Custom styles for the master page */
+        .navbar-brand {
+            font-weight: 600;
+            padding: 5px 0;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+
+        /* Enhanced navbar styles for better logo visibility */
+        .navbar {
+            background: linear-gradient(135deg, #1a2a6c, #2a4b8d, #3a6cb0) !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom:100px;
+            
+        }
+
+        .main-content {
+            min-height: calc(100vh - 140px);
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+
+        .footer {
+            background-color: #f8f9fa;
+            border-top: 1px solid #dee2e6;
+            padding: 20px 0;
+            margin-top: auto;
+        }
+
+        /* Enhanced dropdown toggle arrow animation */
+        .dropdown-toggle::after {
+            vertical-align: middle;
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown.show .dropdown-toggle::after {
+            transform: rotate(180deg);
+        }
+
+        .user-dropdown .dropdown-menu {
+            min-width: 200px;
+        }
+
+        /* Enhanced navigation link styles */
+        .navbar-nav .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 500;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            padding: 0.75rem 1rem;
+            border-radius: 0.25rem;
+            margin: 0 0.25rem;
+            position: relative;
+        }
+
+        .navbar-nav .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .navbar-nav .nav-link:hover::before {
+            width: 80%;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #fff !important;
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar-nav .nav-link.active {
+            color: #fff !important;
+            background-color: rgba(255, 255, 255, 0.25);
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Enhanced dropdown menu styles */
+        .navbar-nav .dropdown-menu {
+            background-color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            padding: 0.5rem 0;
+            margin-top: 0.5rem;
+            min-width: 220px;
+            animation: dropdownFadeIn 0.3s ease;
+        }
+
+        @keyframes dropdownFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Enhanced dropdown item styles */
+        .navbar-nav .dropdown-item {
+            color: #2c3e50;
+            padding: 0.65rem 1.5rem;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+            position: relative;
+            border-left: 3px solid transparent;
+        }
+
+        .navbar-nav .dropdown-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, rgba(42, 75, 141, 0.1), transparent);
+            transition: width 0.3s ease;
+        }
+
+        .navbar-nav .dropdown-item:hover {
+            background-color: #f8f9fa;
+            color: #2a4b8d;
+            border-left-color: #2a4b8d;
+            padding-left: 1.75rem;
+        }
+
+        .navbar-nav .dropdown-item:hover::before {
+            width: 100%;
+        }
+
+        .navbar-nav .dropdown-item:active {
+            background-color: #e9ecef;
+            color: #1a2a6c;
+        }
+
+        /* Dropdown divider enhancement */
+        .navbar-nav .dropdown-divider {
+            margin: 0.5rem 0;
+            border-top: 1px solid #e9ecef;
+        }
+
+        /* Flex behavior for navbar on larger screens */
+        @media (min-width: 992px) {
+            .navbar-content-lg {
+                display: flex !important;
+                justify-content: space-between;
+            }
+        }
+
+        /* Ensure proper collapse behavior */
+        .navbar-collapse.collapsing,
+        .navbar-collapse.show {
+            display: block !important;
+        }
+        
+        /* Mobile-specific styles */
+        @media (max-width: 991.98px) {
+            .navbar-nav .nav-link {
+                padding: 0.5rem 1rem;
+                margin: 0.25rem 0;
+            }
+
+            .navbar-nav .nav-link::before {
+                display: none;
+            }
+
+            .dropdown-menu {
+                box-shadow: none;
+                border-top: 1px solid rgba(0, 0, 0, 0.1);
+                border-radius: 0;
+                margin-top: 0;
+                animation: none;
+            }
+
+            .navbar-nav .dropdown-item {
+                padding: 0.6rem 1.5rem;
+            }
+
+            .navbar-nav .dropdown-item:hover {
+                padding-left: 1.5rem;
+            }
+        }
+
+        /* Footer link hover effects */
+        .footer a {
+            transition: all 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: #2a4b8d !important;
+            transform: translateX(5px);
+        }
+
+        /* Social icons hover effect */
+        .footer .bi {
+            transition: all 0.3s ease;
+        }
+
+        .footer a:hover .bi {
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <form runat="server">
+        <!-- Navigation Bar -->
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+            <div class="container-fluid">
+
+                <!-- Brand Logo/Title -->
+                <a class="navbar-brand" href="HP_frmHomePage.aspx">
+                    <img src="assets/PMS_Logo_2K.png" alt="PMS" style="height: 65px; width: auto; filter: drop-shadow(0 0 2px rgba(0,0,0,0.5))">
+                </a>
+
+                <!-- Mobile Toggle Button -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Navbar Content -->
+                <div class="collapse navbar-collapse navbar-content-lg" id="navbarContent">
+                    <!-- Left Navigation Links -->
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0"  runat="server" id="navLinks">
+                        <!-- Master Dropdown -->
+                        <li class="nav-item dropdown" runat="server" id="MasterDropdownLi">
+                            <a class="nav-link dropdown-toggle <%= Request.Path.Contains("Master") || Request.Path.Contains("PR_frmPlotRegistration") ? "active" : "" %>" href="#" id="masterDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-diagram-3 me-1"></i>Master
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="masterDropdown">
+                                <li id="CP_frmCityMaster" runat="server" visible ="false"><a class="dropdown-item"  href="CP_frmCityMaster.aspx">City Master</a></li>
+                                <li id="BankMaster" runat="server" visible ="false"><a class="dropdown-item"  href="BankMaster.aspx">Bank Master</a></li>
+                                <li id="PR_frmPlotMaster" runat="server" visible ="false"><a class="dropdown-item"  href="PR_frmPlotMaster.aspx">Plot Registration</a></li>
+                                <li id="PR_frmPlotTypeMaster" runat="server" visible ="false"><a class="dropdown-item"  href="PR_frmPlotTypeMaster.aspx">Plot Type Master</a></li>
+                                <li id="CP_frmCustomerMaster" runat="server" visible ="false"><a class="dropdown-item"  href="CP_frmCustomerMaster.aspx">Customer Registration</a></li>
+                                <li id="PR_frmCompanyMaster" runat="server" visible ="false"><a class="dropdown-item"  href="PR_frmCompanyMaster.aspx">Company Master</a></li>
+                                <li id="CP_frmCustomerClassMaster" runat="server" visible ="false"><a class="dropdown-item"  href="CP_frmCustomerClassMaster.aspx">Customer Class Master</a></li>
+                                <li id="CP_frmCustomerTypeMaster" runat="server" visible ="false"><a class="dropdown-item"  href="CP_frmCustomerTypeMaster.aspx">Customer Type Master</a></li>
+                                <li id="PR_frmZoneMaster" runat="server" visible ="false"><a class="dropdown-item"  href="PR_frmZoneMaster.aspx">Zone Master</a></li>
+                                <li id="PR_frmGutMaster" runat="server" visible ="false"><a class="dropdown-item"  href="PR_frmGutMaster.aspx">Gut Master</a></li>
+                                <li id="PR_frmLitigationTypeMaster" runat="server" visible ="false"><a class="dropdown-item"  href="PR_frmLitigationTypeMaster.aspx">Litigation Type Master</a></li>
+                            </ul>
+                        </li>
+
+
+                        <!-- Reports Dropdown -->
+                        <li class="nav-item dropdown" runat="server" id="ReportsDropdownLi">
+                            <a class="nav-link dropdown-toggle <%= Request.Path.Contains("Report") ? "active" : "" %>" href="#" id="reportsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-bar-chart-line me-1"></i>Reports
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="reportsDropdown">
+                                <li id="PR_frmPlotList" runat="server"><a class="dropdown-item" href="PR_frmPlotList.aspx">Plot List</a></li>
+                                <li id="CP_frmCustomerList" runat="server"><a class="dropdown-item" href="CP_frmCustomerList.aspx">Customer List</a></li>
+                            </ul>
+                        </li>
+
+
+                    </ul>
+
+                     <div class="navbar-nav ms-auto mb-2 mb-lg-0">
+                          <!-- Admin Zone Link -->
+                           <li class="nav-item me-2" runat="server" id="AdminZone">
+                              <a class="nav-link <%= Request.Path.Contains("Admin") ? "active" : "" %>" href="AZ_frmCreateUser.aspx">
+                                  <i class="bi bi-shield-lock me-1"></i>Admin Zone
+                              </a>
+                           </li>
+                           <li class="nav-item me-2">
+                             <a class="nav-link <%= Request.Path.Contains("ChangePassword") ? "active" : "" %>" href="ChangePassword.aspx">
+                                 <i class="bi bi-key me-1"></i>Change Password
+                             </a>
+                          </li>
+                         <!-- Logout Button -->
+                         <asp:LinkButton ID="lbLogout" runat="server" CssClass="nav-link" OnClick="lbLogout_Click" title="Logout">
+                             <i class="bi bi-box-arrow-right me-1"></i>Logout
+                         </asp:LinkButton>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content flex-shrink-0">
+            <div class="container-fluid">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                </asp:ContentPlaceHolder>
+
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer mt-auto py-4 bg-dark text-light">
+            <div class="container-fluid">
+                <div class="row">
+                    <!-- Company Info -->
+                    <div class="col-md-4 mb-3">
+                        <h5 class="text-uppercase mb-3">MP Tech Solutions.</h5>
+                        <p class="small">
+                            Providing smart business solutions and digital transformation services. 
+                            We aim to simplify your business operations through innovation and technology.
+                        </p>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div class="col-md-4 mb-3">
+                        <h6 class="text-uppercase mb-3">Quick Links</h6>
+                        <ul class="list-unstyled">
+                            <li><a href="Dashboard.aspx" class="text-decoration-none text-light small">Dashboard</a></li>
+                            <li><a href="Reports.aspx" class="text-decoration-none text-light small">Reports</a></li>
+                            <li><a href="Utilities.aspx" class="text-decoration-none text-light small">Utilities</a></li>
+                            <li><a href="Contact.aspx" class="text-decoration-none text-light small">Contact Us</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="col-md-4 mb-3">
+                        <h6 class="text-uppercase mb-3">Contact</h6>
+                        <p class="small mb-1"><i class="bi bi-geo-alt-fill me-2"></i>Aamby Valley City, Maharashtra, India</p>
+                        <p class="small mb-1"><i class="bi bi-telephone-fill me-2"></i>+91 98765 43210</p>
+                        <p class="small mb-1"><i class="bi bi-envelope-fill me-2"></i>info@mptechsolutions.com</p>
+
+                        <!-- Social Icons -->
+                        <div class="mt-2">
+                            <a href="#" class="text-light me-3"><i class="bi bi-facebook"></i></a>
+                            <a href="#" class="text-light me-3"><i class="bi bi-twitter"></i></a>
+                            <a href="#" class="text-light me-3"><i class="bi bi-linkedin"></i></a>
+                            <a href="#" class="text-light"><i class="bi bi-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="border-secondary">
+
+                <!-- Copyright -->
+                <div class="text-center small ">
+                    © 2025 MP Tech Solutions. | All Rights Reserved
+                </div>
+            </div>
+        </footer>
+
+       <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"></script>
+
+        
+        <!-- Ensure proper initialization of Bootstrap components -->
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                // Ensure all collapse components are properly initialized
+                var collapseElements = document.querySelectorAll('.collapse');
+                collapseElements.forEach(function (element) {
+                    var bsCollapse = new bootstrap.Collapse(element, {
+                        toggle: false
+                    });
+                });
+            });
+        </script>
+    </form>
+</body>
+</html>
